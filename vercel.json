@@ -13,7 +13,7 @@
       }
     }
   ],
- "routes": [
+  "routes": [
     {
       "src": "/api/(.*)",
       "dest": "backend/app/main.py"
@@ -27,3 +27,4 @@
       "dest": "frontend/index.html"
     }
   ]
+}
