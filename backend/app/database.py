@@ -2,10 +2,12 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from app.config import get_settings
 
+import os
 settings = get_settings()
+db_uri = "sqlite:////tmp/medconnect.db" if os.environ.get("VERCEL") else settings.DATABASE_URI
 
 engine = create_engine(
-    settings.DATABASE_URL,
+    db_uri,
     connect_args={"check_same_thread": False},
 )
 
