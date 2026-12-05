@@ -2,12 +2,10 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from app.config import get_settings
 
-import os
 settings = get_settings()
-db_uri = "sqlite:////tmp/medconnect.db" if os.environ.get("VERCEL") else settings.DATABASE_URI
 
 engine = create_engine(
-    db_uri,
+    settings.DATABASE_URL,
     connect_args={"check_same_thread": False},
 )
 
@@ -41,6 +39,8 @@ def _ensure_column_migrations():
             ("consultation_fee", "VARCHAR(50)"),
             ("payment_method", "VARCHAR(30) DEFAULT 'clinic'"),
             ("payment_status", "VARCHAR(30) DEFAULT 'pay_at_clinic'"),
+            ("proposed_scheduled_at", "DATETIME"),
+            ("reschedule_previous_status", "VARCHAR(20)"),
         ],
         "reports": [
             ("last_error_json", "TEXT"),
